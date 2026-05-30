@@ -6,69 +6,36 @@
 <title>Food Psycho Scanner</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
-
-:root {
-  --bg: #F5F2EC; --ink: #1A1814; --accent: #C8A96E;
-  --accent2: #8B3A2A; --pale: #EDE8DF; --mid: #9B9488;
-  --line: rgba(26,24,20,0.11);
-}
+:root { --bg:#F5F2EC; --ink:#1A1814; --accent:#C8A96E; --accent2:#8B3A2A; --pale:#EDE8DF; --mid:#9B9488; --line:rgba(26,24,20,0.11); }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { background:var(--bg); color:var(--ink); font-family:'DM Mono',monospace; min-height:100vh; }
-
-header {
-  display:flex; align-items:baseline; justify-content:space-between;
-  padding:1.8rem 2.8rem 1.4rem; border-bottom:1px solid var(--line);
-}
+header { display:flex; align-items:baseline; justify-content:space-between; padding:1.8rem 2.8rem 1.4rem; border-bottom:1px solid var(--line); }
 .logo-i { font-family:'DM Serif Display',serif; font-style:italic; font-size:1.1rem; color:var(--accent2); margin-right:.25rem; }
 .logo-p { font-size:.78rem; letter-spacing:.06em; }
 .htag { font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mid); }
-
-#form-section {
-  display:flex; flex-direction:column; align-items:center;
-  padding:3.5rem 2rem; gap:1.8rem;
-}
-.headline {
-  font-family:'DM Serif Display',serif;
-  font-size:clamp(1.7rem,4vw,2.5rem);
-  text-align:center; line-height:1.18; max-width:500px; font-weight:normal;
-}
+#form-section { display:flex; flex-direction:column; align-items:center; padding:3.5rem 2rem; gap:1.8rem; }
+.headline { font-family:'DM Serif Display',serif; font-size:clamp(1.7rem,4vw,2.5rem); text-align:center; line-height:1.18; max-width:500px; font-weight:normal; }
 .headline em { font-style:italic; color:var(--accent2); }
 .usub { font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mid); }
-
 .form-fields { width:100%; max-width:400px; display:flex; flex-direction:column; gap:1.4rem; }
 .field-label { font-size:.55rem; letter-spacing:.13em; text-transform:uppercase; color:var(--mid); margin-bottom:.5rem; }
-input {
-  width:100%; padding:.85rem 1rem;
-  background:var(--pale); border:1px solid rgba(26,24,20,0.15);
-  font-family:'DM Serif Display',serif; font-size:1rem; color:var(--ink);
-  transition:border-color .2s;
-}
+input { width:100%; padding:.85rem 1rem; background:var(--pale); border:1px solid rgba(26,24,20,0.15); font-family:'DM Serif Display',serif; font-size:1rem; color:var(--ink); transition:border-color .2s; }
 input:focus { outline:none; border-color:var(--accent2); }
 input::placeholder { color:#bbb5aa; font-style:italic; }
-
-#gobtn {
-  background:var(--ink); color:var(--bg); border:none;
-  padding:.9rem 2.6rem; font-family:'DM Mono',monospace;
-  font-size:.7rem; letter-spacing:.14em; text-transform:uppercase;
-  cursor:pointer; transition:background .2s; margin-top:.4rem; align-self:flex-start;
-}
+#gobtn { background:var(--ink); color:var(--bg); border:none; padding:.9rem 2.6rem; font-family:'DM Mono',monospace; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; transition:background .2s; margin-top:.4rem; align-self:flex-start; }
 #gobtn:hover { background:var(--accent2); }
 #gobtn:disabled { background:#c8c3bc; cursor:default; }
-
 #loading { display:none; flex-direction:column; align-items:center; gap:1.2rem; padding:5rem 2rem; }
 .ring { width:52px; height:52px; border-radius:50%; border:1.5px solid var(--line); border-top-color:var(--accent2); animation:spin 1.2s linear infinite; }
 @keyframes spin { to { transform:rotate(360deg); } }
 .ltxt { font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mid); }
-
 #errbox { display:none; max-width:480px; margin:3rem auto; background:#f5e6e0; border:1px solid #d64b0a; color:var(--accent2); padding:1.2rem 1.8rem; font-size:.7rem; text-align:center; line-height:1.7; }
 #errbox button { margin-top:.8rem; background:none; border:1px solid var(--accent2); color:var(--accent2); padding:.5rem 1.4rem; font-family:'DM Mono',monospace; font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }
-
 #results { display:none; max-width:720px; margin:0 auto; padding:2.5rem 2rem 5rem; }
 .rhead { display:flex; align-items:center; gap:1.5rem; margin-bottom:2.5rem; padding-bottom:2rem; border-bottom:1px solid var(--line); }
 .rtitle { font-family:'DM Serif Display',serif; font-size:1.5rem; font-weight:normal; line-height:1.2; }
 .rtitle em { font-style:italic; color:var(--accent2); }
 .rfood { font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mid); margin-top:.3rem; }
-
 .card { padding:1.6rem 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:30px 1fr; gap:1rem; align-items:start; opacity:0; transform:translateY(8px); animation:fadeUp .4s ease forwards; }
 .card.final { background:var(--ink); padding:1.8rem; border-bottom:none; margin-top:1.5rem; }
 @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
@@ -77,41 +44,26 @@ input::placeholder { color:#bbb5aa; font-style:italic; }
 .card.final .clabel { color:var(--accent); }
 .ctext { font-family:'Instrument Serif',serif; font-size:1rem; line-height:1.68; color:var(--ink); }
 .card.final .ctext { color:var(--bg); font-style:italic; font-size:1.12rem; }
-
-#resetbtn { display:block; margin:2.5rem auto 0; background:none; border:1px solid var(--line); color:var(--mid); padding:.65rem 1.8rem; font-family:'DM Mono',monospace; font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:all .2s; }
+#resetbtn { display:block; margin:2.5rem auto 0; background:none; border:1px solid var(--line); color:var(--mid); padding:.65rem 1.8rem; font-family:'DM Mono',monospace; font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
 #resetbtn:hover { border-color:var(--ink); color:var(--ink); }
-
 @media(max-width:600px){ header{padding:1.4rem;} .headline{font-size:1.5rem;} }
 </style>
 </head>
 <body>
-
 <header>
   <div><span class="logo-i">Food Psycho</span><span class="logo-p">Scanner</span></div>
   <span class="htag">analisi gastronomica totale</span>
 </header>
-
 <div id="form-section">
   <h1 class="headline">Dimmi cosa mangi.<br><em>Ti diciamo chi sei.</em></h1>
   <p class="usub">tre domande · quindici verità</p>
-
   <div class="form-fields">
-    <div>
-      <div class="field-label">01 — Il tuo cibo preferito</div>
-      <input type="text" id="cibo" placeholder="pasta al pomodoro, sushi, pizza…">
-    </div>
-    <div>
-      <div class="field-label">02 — Condimento o topping del cuore</div>
-      <input type="text" id="condimento" placeholder="parmigiano, sriracha, burro…">
-    </div>
-    <div>
-      <div class="field-label">03 — La tua età</div>
-      <input type="number" id="eta" placeholder="es. 34" min="1" max="120">
-    </div>
+    <div><div class="field-label">01 — Il tuo cibo preferito</div><input type="text" id="cibo" placeholder="pasta al pomodoro, sushi, pizza…"></div>
+    <div><div class="field-label">02 — Condimento o topping del cuore</div><input type="text" id="condimento" placeholder="parmigiano, sriracha, burro…"></div>
+    <div><div class="field-label">03 — La tua età</div><input type="number" id="eta" placeholder="es. 34" min="1" max="120"></div>
     <button id="gobtn" onclick="scan()" disabled>Analizza →</button>
   </div>
 </div>
-
 <div id="loading"><div class="ring"></div><div class="ltxt">analisi in corso…</div></div>
 <div id="errbox"><div id="errtxt"></div><button onclick="reset()">← riprova</button></div>
 <div id="results">
@@ -122,92 +74,38 @@ input::placeholder { color:#bbb5aa; font-style:italic; }
   <div id="grid"></div>
   <button id="resetbtn" onclick="reset()">← nuova analisi</button>
 </div>
-
 <script>
-const LABELS = [
-  {n:"01",l:"Hai voglia di qualcosa di preciso",e:"◐"},
-  {n:"02",l:"Curiosità storica",e:"⌛"},
-  {n:"03",l:"Statistica poco nota",e:"∑"},
-  {n:"04",l:"Lettura psicologica",e:"◉"},
-  {n:"05",l:"Nota medica semi-seria",e:"✚"},
-  {n:"06",l:"Oroscopo alimentare",e:"✦"},
-  {n:"07",l:"Diagnosi gastronomica inventata",e:"⊕"},
-  {n:"08",l:"Cosa direbbe tua nonna",e:"◈"},
-  {n:"09",l:"Nutrizionista troppo sincero",e:"⊘"},
-  {n:"10",l:"Chef stellato",e:"✶"},
-  {n:"11",l:"Cosa dice della tua personalità",e:"◇"},
-  {n:"12",l:"Curiosità geografica",e:"⊙"},
-  {n:"13",l:"Versione filosofica",e:"∞"},
-  {n:"14",l:"Versione ironica cattiva ma elegante",e:"◁"},
-  {n:"15",l:"Frase finale da condividere",e:"◐",fin:true},
-];
-
-const inputs = ['cibo','condimento','eta'];
-inputs.forEach(id => document.getElementById(id).addEventListener('input', checkBtn));
-document.getElementById('eta').addEventListener('keydown', e => e.key==='Enter' && scan());
-
-function checkBtn() {
-  const ok = inputs.every(id => document.getElementById(id).value.trim()) && parseInt(document.getElementById('eta').value) > 0;
-  document.getElementById('gobtn').disabled = !ok;
-}
-
-function show(id) {
-  ['form-section','loading','errbox','results'].forEach(x => {
-    document.getElementById(x).style.display = x===id ? (x==='loading'||x==='form-section'?'flex':'block') : 'none';
-  });
-}
-
-async function scan() {
-  const cibo = document.getElementById('cibo').value.trim();
-  const condimento = document.getElementById('condimento').value.trim();
-  const eta = document.getElementById('eta').value.trim();
-  if (!cibo||!condimento||!eta) return;
-
+const LABELS=[{n:"01",l:"Hai voglia di qualcosa di preciso",e:"◐"},{n:"02",l:"Curiosità storica",e:"⌛"},{n:"03",l:"Statistica poco nota",e:"∑"},{n:"04",l:"Lettura psicologica",e:"◉"},{n:"05",l:"Nota medica semi-seria",e:"✚"},{n:"06",l:"Oroscopo alimentare",e:"✦"},{n:"07",l:"Diagnosi gastronomica inventata",e:"⊕"},{n:"08",l:"Cosa direbbe tua nonna",e:"◈"},{n:"09",l:"Nutrizionista troppo sincero",e:"⊘"},{n:"10",l:"Chef stellato",e:"✶"},{n:"11",l:"Cosa dice della tua personalità",e:"◇"},{n:"12",l:"Curiosità geografica",e:"⊙"},{n:"13",l:"Versione filosofica",e:"∞"},{n:"14",l:"Versione ironica cattiva ma elegante",e:"◁"},{n:"15",l:"Frase finale da condividere",e:"◐",fin:true}];
+const inputs=['cibo','condimento','eta'];
+inputs.forEach(id=>document.getElementById(id).addEventListener('input',checkBtn));
+function checkBtn(){const ok=inputs.every(id=>document.getElementById(id).value.trim())&&parseInt(document.getElementById('eta').value)>0;document.getElementById('gobtn').disabled=!ok;}
+function show(id){['form-section','loading','errbox','results'].forEach(x=>{document.getElementById(x).style.display=x===id?(x==='loading'||x==='form-section'?'flex':'block'):'none';});}
+async function scan(){
+  const cibo=document.getElementById('cibo').value.trim();
+  const condimento=document.getElementById('condimento').value.trim();
+  const eta=document.getElementById('eta').value.trim();
+  if(!cibo||!condimento||!eta)return;
   show('loading');
-
-  try {
-    const res = await fetch('/.netlify/functions/scan', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({cibo, condimento, eta})
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
-    const raw = (data.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('');
-    const match = raw.match(/\{[\s\S]*\}/);
-    if (!match) throw new Error('Risposta non valida');
-    const p = JSON.parse(match[0]);
-    if (!p.comments||p.comments.length<15) throw new Error('Commenti incompleti');
+  try{
+    const res=await fetch('/api/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cibo,condimento,eta})});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    if(data.error)throw new Error(data.error.message||JSON.stringify(data.error));
+    const raw=(data.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('');
+    const match=raw.match(/\{[\s\S]*\}/);
+    if(!match)throw new Error('Risposta non valida');
+    const p=JSON.parse(match[0]);
+    if(!p.comments||p.comments.length<15)throw new Error('Commenti incompleti');
     render(p);
-  } catch(e) {
-    document.getElementById('errtxt').textContent = e.message;
-    show('errbox');
-  }
+  }catch(e){document.getElementById('errtxt').textContent=e.message;show('errbox');}
 }
-
-function render(data) {
-  document.getElementById('rfood').textContent = '↳ ' + data.food;
-  const grid = document.getElementById('grid');
-  grid.innerHTML = '';
-  data.comments.forEach((txt, i) => {
-    const m = LABELS[i];
-    const div = document.createElement('div');
-    div.className = 'card' + (m.fin?' final':'');
-    div.style.animationDelay = `${i*55}ms`;
-    div.innerHTML = `<div class="cnum">${m.n}</div><div><div class="clabel"><span>${m.e}</span>${m.l}</div><div class="ctext">${txt}</div></div>`;
-    grid.appendChild(div);
-  });
+function render(data){
+  document.getElementById('rfood').textContent='↳ '+data.food;
+  const grid=document.getElementById('grid');grid.innerHTML='';
+  data.comments.forEach((txt,i)=>{const m=LABELS[i];const div=document.createElement('div');div.className='card'+(m.fin?' final':'');div.style.animationDelay=`${i*55}ms`;div.innerHTML=`<div class="cnum">${m.n}</div><div><div class="clabel"><span>${m.e}</span>${m.l}</div><div class="ctext">${txt}</div></div>`;grid.appendChild(div);});
   show('results');
 }
-
-function reset() {
-  inputs.forEach(id => document.getElementById(id).value = '');
-  document.getElementById('gobtn').disabled = true;
-  document.getElementById('grid').innerHTML = '';
-  show('form-section');
-}
-
+function reset(){inputs.forEach(id=>document.getElementById(id).value='');document.getElementById('gobtn').disabled=true;document.getElementById('grid').innerHTML='';show('form-section');}
 show('form-section');
 </script>
 </body>
